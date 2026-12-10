@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17131d">
+  <title>Panel admin — King of the Kings</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="admin-page">
+  <header class="page-shell admin-header">
+    <a class="wordmark" href="/">KING OF THE KINGS<span> / ADMIN</span></a>
+    <div class="admin-header-actions">
+      <a class="admin-back-link" href="/">Volver al sitio ↗</a>
+      <button class="theme-toggle" type="button" aria-label="Activar modo claro" aria-pressed="true">
+        <span aria-hidden="true">☀</span> <span class="theme-label">Modo claro</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page-shell admin-main">
+    <div class="admin-heading">
+      <p class="section-tag">KING OF THE KINGS / CONTROL</p>
+      <h1>Panel <span>admin.</span></h1>
+      <p>Administra el contenido, los canales y el reino actual del clan.</p>
+    </div>
+
+    <p class="admin-notice" id="admin-status" role="status" aria-live="polite">Comprobando permisos…</p>
+
+    <div id="admin-dashboard" hidden>
+      <nav class="admin-section-tabs" id="admin-section-tabs" role="tablist" aria-label="Secciones de administración">
+        <button class="admin-section-tab is-active" id="admin-tab-content" type="button" role="tab" aria-selected="true" aria-controls="admin-panel-content" tabindex="0" data-admin-tab="content">Contenido</button>
+        <button class="admin-section-tab" id="admin-tab-search" type="button" role="tab" aria-selected="false" aria-controls="admin-panel-search" tabindex="-1" data-admin-tab="search">Búsqueda Twitch</button>
+        <button class="admin-section-tab" id="admin-tab-streamers" type="button" role="tab" aria-selected="false" aria-controls="admin-panel-streamers" tabindex="-1" data-admin-tab="streamers">Streamers oficiales</button>
+        <button class="admin-section-tab" id="admin-tab-server" type="button" role="tab" aria-selected="false" aria-controls="admin-panel-server" tabindex="-1" data-admin-tab="server">Servidor actual</button>
+      </nav>
+
+      <section class="admin-panel" id="admin-panel-content" role="tabpanel" aria-labelledby="admin-tab-content" tabindex="0" data-admin-panel="content">
+        <div class="admin-panel-heading">
+          <div>
+            <p class="section-tag">01 / Contenido</p>
+            <h2 id="copy-heading">Textos del sitio</h2>
+          </div>
+          <p>Revisa los grupos por pestaña; al guardar se actualizan todos.</p>
+        </div>
+        <form id="copy-form">
+          <div class="copy-tabs" id="copy-tabs" role="tablist" aria-label="Grupos de textos"></div>
+          <div id="copy-fields" class="copy-tab-panels"></div>
+          <button class="button admin-save-button" type="submit">Guardar textos <span class="arrow" aria-hidden="true">↗</span></button>
+        </form>
+      </section>
+
+      <section class="admin-panel" id="admin-panel-search" role="tabpanel" aria-labelledby="admin-tab-search" tabindex="0" data-admin-panel="search" hidden>
+        <div class="admin-panel-heading">
+          <div>
+            <p class="section-tag">02 / Descubrimiento</p>
+            <h2 id="twitch-search-heading">Búsqueda en Twitch</h2>
+          </div>
+          <p>Encuentra directos públicos que coincidan con el tema y los filtros del clan, no solo canales oficiales.</p>
+        </div>
+        <form id="twitch-search-form" class="twitch-search-form">
+          <label>
+            Categoría de Twitch
+            <input id="twitch-category" name="category" maxlength="100" placeholder="Lineage II">
+          </label>
+          <p class="twitch-search-help">Escribe el nombre exacto de la categoría de Twitch. Déjala vacía para buscar entre las categorías con más audiencia.</p>
+          <label>
+            Palabras del título
+            <textarea id="twitch-title-terms" name="title_terms" rows="3" placeholder="Lineage 2, Lineage II, asedio"></textarea>
+          </label>
+          <label>
+            Etiquetas del directo
+            <textarea id="twitch-tag-terms" name="tag_terms" rows="3" placeholder="PvP, español, raid"></textarea>
+          </label>
+          <p class="twitch-search-help twitch-search-match-note">Separa varios términos con comas o saltos de línea. Se incluye el directo si el título O alguna etiqueta contiene cualquiera de los términos (sin distinguir mayúsculas). Se analizan hasta 500 directos por actualización.</p>
+          <button class="button" type="submit" id="twitch-search-submit">Guardar filtros <span class="arrow" aria-hidden="true">↗</span></button>
+        </form>
+      </section>
+
+      <section class="admin-panel" id="admin-panel-streamers" role="tabpanel" aria-labelledby="admin-tab-streamers" tabindex="0" data-admin-panel="streamers" hidden>
+        <div class="admin-panel-heading">
+          <div>
+            <p class="section-tag">03 / Comunidad</p>
+            <h2 id="streamers-heading">Streamers oficiales</h2>
+          </div>
+          <p>Estos canales aparecen en las cards del inicio; la búsqueda de directos se configura aparte.</p>
+        </div>
+
+        <form id="streamer-form" class="streamer-form">
+          <label>
+            Usuario de Twitch
+            <input id="streamer-login" name="login" required maxlength="25" pattern="[A-Za-z0-9_]+" autocomplete="off" placeholder="usuario_twitch">
+          </label>
+          <label>
+            Nombre visible
+            <input id="streamer-display-name" name="display_name" required maxlength="64" autocomplete="off" placeholder="Nombre del streamer">
+          </label>
+          <label class="streamer-tagline-field">
+            Descripción breve
+            <input id="streamer-tagline" name="tagline" maxlength="160" autocomplete="off" placeholder="Su clase, rol o lema">
+          </label>
+          <div class="streamer-form-actions">
+            <button class="button" id="streamer-submit" type="submit">Agregar streamer <span class="arrow" aria-hidden="true">↗</span></button>
+            <button class="admin-cancel-button" id="streamer-cancel" type="button" hidden>Cancelar edición</button>
+          </div>
+        </form>
+        <div id="streamers-list" class="admin-streamer-list" aria-live="polite"></div>
+      </section>
+
+      <section class="admin-panel" id="admin-panel-server" role="tabpanel" aria-labelledby="admin-tab-server" tabindex="0" data-admin-panel="server" hidden>
+        <div class="admin-panel-heading">
+          <div>
+            <p class="section-tag">04 / Reino</p>
+            <h2 id="server-heading">Servidor actual</h2>
+          </div>
+          <p>Al cambiar el nombre del reino, el anterior se guarda automáticamente en el historial con su enlace y fechas.</p>
+        </div>
+
+        <form id="server-form" class="server-form">
+          <label>
+            Nombre del servidor
+            <input id="server-name" name="name" required maxlength="100" autocomplete="off" placeholder="Nombre del servidor">
+          </label>
+          <label>
+            Enlace del servidor
+            <input id="server-url" name="url" type="url" required maxlength="2048" autocomplete="url" placeholder="https://servidor.example">
+          </label>
+          <button class="button" id="server-save" type="submit">Guardar servidor <span class="arrow" aria-hidden="true">↗</span></button>
+        </form>
+
+        <div class="server-history-admin">
+          <div>
+            <h3>Historial de servidores</h3>
+            <p id="admin-server-history-count">Cargando historial…</p>
+          </div>
+          <button class="admin-danger-button" id="server-history-reset" type="button" disabled>Reiniciar historial</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="/assets/js/admin.js"></script>
+</body>
+</html>

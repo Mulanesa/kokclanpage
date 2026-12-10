@@ -1,0 +1,514 @@
+.admin-page {
+  min-height: 100vh;
+}
+
+.admin-header {
+  display: flex;
+  min-height: 78px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: var(--line);
+}
+
+.admin-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.admin-back-link {
+  font-size: 0.75rem;
+  font-weight: 900;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-transform: uppercase;
+}
+
+.admin-main {
+  padding-block: clamp(42px, 7vw, 82px);
+}
+
+.admin-heading {
+  max-width: 760px;
+  margin-bottom: 30px;
+}
+
+.admin-heading .section-tag {
+  margin-bottom: 12px;
+  color: var(--blue);
+}
+
+.admin-heading h1 {
+  font-size: clamp(3rem, 8vw, 6rem);
+}
+
+.admin-heading h1 span {
+  color: var(--pink);
+}
+
+.admin-heading > p:last-child {
+  max-width: 520px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.admin-notice {
+  margin: 0 0 24px;
+  padding: 14px 18px;
+  border: var(--line);
+  background: var(--acid);
+  box-shadow: 4px 4px 0 var(--ink);
+  color: #241a2d;
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+
+.admin-section-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: var(--line);
+}
+
+.admin-section-tab,
+.copy-tab {
+  padding: 11px 15px;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  transition: background-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+.admin-section-tab:hover,
+.copy-tab:hover {
+  transform: translateY(-2px);
+}
+
+.admin-section-tab.is-active,
+.copy-tab.is-active {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 3px 3px 0 var(--blue);
+}
+
+.admin-section-tab:focus-visible,
+.copy-tab:focus-visible {
+  outline: 3px dashed var(--blue);
+  outline-offset: 3px;
+}
+
+.admin-panel {
+  margin-top: 0;
+  padding: clamp(20px, 4vw, 34px);
+  border: var(--line);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.admin-panel-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 26px;
+}
+
+.admin-panel-heading .section-tag {
+  margin: 0 0 7px;
+  color: var(--blue);
+}
+
+.admin-panel-heading h2 {
+  margin: 0;
+  font-family: var(--display-font);
+  font-size: clamp(1.7rem, 4vw, 3rem);
+  letter-spacing: -0.07em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.admin-panel-heading > p {
+  max-width: 280px;
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.copy-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.copy-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(36, 26, 45, 0.28);
+}
+
+:root[data-theme="dark"] .copy-tabs {
+  border-color: rgba(238, 228, 209, 0.24);
+}
+
+.copy-tab {
+  padding: 8px 11px;
+  font-size: 0.65rem;
+}
+
+.copy-tab-panel {
+  min-width: 0;
+}
+
+.copy-field {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  min-width: 0;
+}
+
+.copy-field-label,
+.streamer-form label {
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.copy-field input,
+.copy-field textarea,
+.streamer-form input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.86rem;
+}
+
+.twitch-search-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.twitch-search-form label {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.twitch-search-form input,
+.twitch-search-form textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.86rem;
+}
+
+.twitch-search-form textarea {
+  min-height: 82px;
+  resize: vertical;
+}
+
+.twitch-search-form input:focus-visible,
+.twitch-search-form textarea:focus-visible {
+  outline: 3px dashed var(--blue);
+  outline-offset: 2px;
+}
+
+.twitch-search-help {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.5;
+  opacity: 0.82;
+}
+
+.twitch-search-match-note {
+  padding: 12px;
+  border-left: 4px solid var(--blue);
+  background: rgba(113, 139, 184, 0.12);
+}
+
+.twitch-search-form .button {
+  width: fit-content;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.twitch-search-form .button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.copy-field textarea {
+  min-height: 82px;
+  resize: vertical;
+}
+
+.copy-field input:focus-visible,
+.copy-field textarea:focus-visible,
+.streamer-form input:focus-visible {
+  outline: 3px dashed var(--blue);
+  outline-offset: 2px;
+}
+
+.admin-save-button {
+  margin-top: 22px;
+}
+
+.admin-save-button:disabled,
+.streamer-form button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.streamer-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.server-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.server-form label {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.server-form input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.86rem;
+}
+
+.server-form input:focus-visible {
+  outline: 3px dashed var(--blue);
+  outline-offset: 2px;
+}
+
+.server-form .button {
+  width: fit-content;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.server-form .button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.server-history-admin {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-top: 20px;
+}
+
+.server-history-admin h3 {
+  margin: 0 0 5px;
+  font-family: var(--display-font);
+  font-size: 1.25rem;
+}
+
+.server-history-admin p {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.server-history-admin button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.streamer-form label {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+}
+
+.streamer-form .streamer-tagline-field {
+  grid-column: 1 / -1;
+}
+
+.streamer-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  grid-column: 1 / -1;
+}
+
+.streamer-form .button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.admin-cancel-button,
+.admin-secondary-button,
+.admin-danger-button {
+  padding: 10px 12px;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.admin-danger-button {
+  border-color: #9c2637;
+  color: #9c2637;
+}
+
+.admin-streamer-list {
+  display: grid;
+  gap: 10px;
+  padding-top: 18px;
+}
+
+.admin-streamer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(36, 26, 45, 0.28);
+}
+
+:root[data-theme="dark"] .admin-streamer-row {
+  border-color: rgba(238, 228, 209, 0.24);
+}
+
+.admin-streamer-row > div:first-child {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.admin-streamer-row strong {
+  font-family: var(--display-font);
+  font-size: 1.25rem;
+}
+
+.admin-streamer-row span,
+.admin-streamer-row p {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.admin-streamer-row p {
+  opacity: 0.72;
+}
+
+.admin-streamer-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
+.admin-empty {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 680px) {
+  .admin-header {
+    min-height: 68px;
+  }
+
+  .admin-header .wordmark {
+    font-size: 0.9rem;
+  }
+
+  .admin-header-actions {
+    gap: 10px;
+  }
+
+  .admin-back-link {
+    font-size: 0.63rem;
+  }
+
+  .admin-header .theme-toggle {
+    padding: 8px;
+  }
+
+  .copy-fields,
+  .streamer-form,
+  .server-form,
+  .twitch-search-form {
+    grid-template-columns: 1fr;
+  }
+
+  .streamer-form .streamer-tagline-field,
+  .streamer-form-actions,
+  .twitch-search-help {
+    grid-column: auto;
+  }
+
+  .server-history-admin {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .admin-panel-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .admin-streamer-row {
+    align-items: start;
+    flex-direction: column;
+  }
+}
